@@ -1,0 +1,45 @@
+{
+  "_readme": "SAMPLE trip input. Replace the must-dos, party details and times with your own. Park hours are placeholders: check the Disneyland app for real hours on each date. Priorities: 1 = must, 2 = want, 3 = nice to have.",
+  "name": "Disneyland holiday trip, Dec 2026",
+  "party_size": 2,
+  "shortest_rider_in": null,
+  "hotel_to_gate_min": 15,
+  "has_multi_pass": true,
+  "days": [
+    {"day": "2026-12-20", "parks": ["DL"],        "arrive": "08:00", "leave": "22:00", "park_open": "08:00", "park_close": "24:00", "crowd_factor": 1.0},
+    {"day": "2026-12-21", "parks": ["DCA", "DL"], "arrive": "08:00", "leave": "22:00", "park_open": "08:00", "park_close": "22:00", "crowd_factor": 1.1},
+    {"day": "2026-12-22", "parks": ["DL"],        "arrive": "08:00", "leave": "22:30", "park_open": "08:00", "park_close": "24:00", "crowd_factor": 1.15},
+    {"day": "2026-12-23", "parks": ["DCA", "DL"], "arrive": "08:00", "leave": "22:00", "park_open": "08:00", "park_close": "22:00", "crowd_factor": 1.2},
+    {"day": "2026-12-24", "parks": ["DL"],        "arrive": "08:00", "leave": "14:00", "park_open": "08:00", "park_close": "23:00", "crowd_factor": 1.25}
+  ],
+  "must_dos": [
+    {"attraction_id": "rise_of_resistance",  "priority": 1},
+    {"attraction_id": "space_mountain",      "priority": 1},
+    {"attraction_id": "haunted_mansion_holiday", "priority": 1},
+    {"attraction_id": "tianas_bayou",        "priority": 1},
+    {"attraction_id": "radiator_springs",    "priority": 1},
+    {"attraction_id": "guardians",           "priority": 1},
+    {"attraction_id": "fantasmic",           "priority": 1, "preferred_day": "2026-12-20"},
+    {"attraction_id": "world_of_color",      "priority": 1, "preferred_day": "2026-12-21"},
+    {"attraction_id": "holiday_fireworks",   "priority": 2, "preferred_day": "2026-12-22"},
+    {"attraction_id": "small_world_holiday", "priority": 2},
+    {"attraction_id": "indiana_jones",       "priority": 2},
+    {"attraction_id": "matterhorn",          "priority": 2},
+    {"attraction_id": "big_thunder",         "priority": 2},
+    {"attraction_id": "smugglers_run",       "priority": 2},
+    {"attraction_id": "pirates",             "priority": 2},
+    {"attraction_id": "runaway_railway",     "priority": 2},
+    {"attraction_id": "web_slingers",        "priority": 2},
+    {"attraction_id": "incredicoaster",      "priority": 2},
+    {"attraction_id": "soarin",              "priority": 2},
+    {"attraction_id": "toy_story_mania",     "priority": 2},
+    {"attraction_id": "peter_pan",           "priority": 3},
+    {"attraction_id": "jungle_cruise",       "priority": 3},
+    {"attraction_id": "christmas_parade",    "priority": 3}
+  ],
+  "meals": [
+    {"label": "Lunch",  "earliest": "11:30", "latest": "13:30"},
+    {"label": "Dinner", "earliest": "17:00", "latest": "19:00"}
+  ],
+  "midday_break": null
+}

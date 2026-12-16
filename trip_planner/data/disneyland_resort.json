@@ -1,0 +1,115 @@
+{
+  "_readme": "Hand-built park data for the planner. Every number here is an ESTIMATE made for planning (Dec 2026 holiday season) and should be checked against the Disneyland app. Coordinates are metres on a flat grid with the Esplanade (between the two park gates) at 0,0: Disneyland is north (+y), California Adventure is south (-y). See DESIGN.md section 'Park data' for how each field is used.",
+  "name": "Disneyland Resort",
+  "data_as_of": "2026-12-16 (estimates, not official)",
+  "timezone": "America/Los_Angeles",
+
+  "rules": {
+    "walk_speed_m_per_min": 70,
+    "path_factor": 1.35,
+    "gate_minutes": 10,
+    "hop_allowed_after": "11:00",
+    "ride_buffer_min": 5,
+    "ll": {
+      "return_window_min": 60,
+      "rebook_after_min": 120,
+      "ll_line_wait_min": 10,
+      "return_delay_per_demand_min": 25,
+      "_note": "Multi Pass: one booking at a time. You can book the next one after you use the current one, or 120 minutes after booking, whichever is first. Verify current rules in the Disneyland app."
+    }
+  },
+
+  "hourly_wait_curve": {
+    "7": 0.35, "8": 0.45, "9": 0.6, "10": 0.8, "11": 0.95, "12": 1.0,
+    "13": 1.0, "14": 1.0, "15": 0.95, "16": 0.9, "17": 0.85, "18": 0.85,
+    "19": 0.8, "20": 0.75, "21": 0.65, "22": 0.5, "23": 0.4, "0": 0.35
+  },
+
+  "parks": [
+    {"id": "DL",  "name": "Disneyland Park",            "gate": {"x": 0, "y": 80},  "queue_times_id": 16},
+    {"id": "DCA", "name": "Disney California Adventure", "gate": {"x": 0, "y": -80}, "queue_times_id": 17}
+  ],
+
+  "lands": [
+    {"id": "DL.main_street",     "park_id": "DL",  "name": "Main Street, U.S.A.",           "center": {"x": 0,    "y": 220}},
+    {"id": "DL.adventureland",   "park_id": "DL",  "name": "Adventureland",                 "center": {"x": -200, "y": 380}},
+    {"id": "DL.new_orleans",     "park_id": "DL",  "name": "New Orleans Square",            "center": {"x": -330, "y": 450}},
+    {"id": "DL.bayou_country",   "park_id": "DL",  "name": "Bayou Country",                 "center": {"x": -430, "y": 520}},
+    {"id": "DL.frontierland",    "park_id": "DL",  "name": "Frontierland",                  "center": {"x": -200, "y": 520}},
+    {"id": "DL.galaxys_edge",    "park_id": "DL",  "name": "Star Wars: Galaxy's Edge",      "center": {"x": -320, "y": 760}},
+    {"id": "DL.fantasyland",     "park_id": "DL",  "name": "Fantasyland",                   "center": {"x": 0,    "y": 600}},
+    {"id": "DL.toontown",        "park_id": "DL",  "name": "Mickey's Toontown",             "center": {"x": 80,   "y": 860}},
+    {"id": "DL.tomorrowland",    "park_id": "DL",  "name": "Tomorrowland",                  "center": {"x": 220,  "y": 400}},
+
+    {"id": "DCA.buena_vista",    "park_id": "DCA", "name": "Buena Vista Street",            "center": {"x": 0,    "y": -200}},
+    {"id": "DCA.hollywood_land", "park_id": "DCA", "name": "Hollywood Land",                "center": {"x": 200,  "y": -250}},
+    {"id": "DCA.avengers",       "park_id": "DCA", "name": "Avengers Campus",               "center": {"x": 330,  "y": -200}},
+    {"id": "DCA.cars_land",      "park_id": "DCA", "name": "Cars Land",                     "center": {"x": 150,  "y": -450}},
+    {"id": "DCA.grizzly_peak",   "park_id": "DCA", "name": "Grizzly Peak",                  "center": {"x": -200, "y": -300}},
+    {"id": "DCA.san_fransokyo",  "park_id": "DCA", "name": "San Fransokyo Square",          "center": {"x": -150, "y": -420}},
+    {"id": "DCA.pixar_pier",     "park_id": "DCA", "name": "Pixar Pier",                    "center": {"x": -50,  "y": -620}},
+    {"id": "DCA.paradise_gardens","park_id": "DCA","name": "Paradise Gardens Park",         "center": {"x": -260, "y": -600}}
+  ],
+
+  "attractions": [
+    {"id": "rise_of_resistance", "name": "Star Wars: Rise of the Resistance", "park_id": "DL", "land_id": "DL.galaxys_edge", "kind": "ride", "duration_min": 18, "peak_wait_min": 75, "ll_type": "individual", "ll_demand": 5, "min_height_in": 40},
+    {"id": "smugglers_run",      "name": "Millennium Falcon: Smugglers Run",  "park_id": "DL", "land_id": "DL.galaxys_edge", "kind": "ride", "duration_min": 5,  "peak_wait_min": 45, "ll_type": "multi", "ll_demand": 2, "min_height_in": 38},
+    {"id": "space_mountain",     "name": "Space Mountain",                    "park_id": "DL", "land_id": "DL.tomorrowland", "kind": "ride", "duration_min": 3,  "peak_wait_min": 60, "ll_type": "multi", "ll_demand": 5, "min_height_in": 40},
+    {"id": "star_tours",         "name": "Star Tours – The Adventures Continue","park_id": "DL", "land_id": "DL.tomorrowland", "kind": "ride", "duration_min": 7,  "peak_wait_min": 30, "ll_type": "multi", "ll_demand": 2, "min_height_in": 40},
+    {"id": "buzz_lightyear",     "name": "Buzz Lightyear Astro Blasters",     "park_id": "DL", "land_id": "DL.tomorrowland", "kind": "ride", "duration_min": 5,  "peak_wait_min": 30, "ll_type": "multi", "ll_demand": 2},
+    {"id": "autopia",            "name": "Autopia",                           "park_id": "DL", "land_id": "DL.tomorrowland", "kind": "ride", "duration_min": 6,  "peak_wait_min": 30, "ll_type": "multi", "ll_demand": 1, "min_height_in": 32},
+    {"id": "finding_nemo_subs",  "name": "Finding Nemo Submarine Voyage",     "park_id": "DL", "land_id": "DL.tomorrowland", "kind": "ride", "duration_min": 13, "peak_wait_min": 35, "ll_type": "none"},
+    {"id": "matterhorn",         "name": "Matterhorn Bobsleds",               "park_id": "DL", "land_id": "DL.fantasyland",  "kind": "ride", "duration_min": 4,  "peak_wait_min": 50, "ll_type": "multi", "ll_demand": 4, "min_height_in": 42},
+    {"id": "small_world_holiday","name": "\"it's a small world\" Holiday",     "park_id": "DL", "land_id": "DL.fantasyland",  "kind": "ride", "duration_min": 14, "peak_wait_min": 40, "ll_type": "multi", "ll_demand": 3, "queue_times_name": "\"it's a small world\"", "notes": "Seasonal holiday overlay."},
+    {"id": "peter_pan",          "name": "Peter Pan's Flight",                "park_id": "DL", "land_id": "DL.fantasyland",  "kind": "ride", "duration_min": 3,  "peak_wait_min": 55, "ll_type": "none"},
+    {"id": "alice",              "name": "Alice in Wonderland",               "park_id": "DL", "land_id": "DL.fantasyland",  "kind": "ride", "duration_min": 4,  "peak_wait_min": 35, "ll_type": "none"},
+    {"id": "mr_toad",            "name": "Mr. Toad's Wild Ride",              "park_id": "DL", "land_id": "DL.fantasyland",  "kind": "ride", "duration_min": 2,  "peak_wait_min": 25, "ll_type": "none"},
+    {"id": "snow_white",         "name": "Snow White's Enchanted Wish",       "park_id": "DL", "land_id": "DL.fantasyland",  "kind": "ride", "duration_min": 2,  "peak_wait_min": 20, "ll_type": "none"},
+    {"id": "dumbo",              "name": "Dumbo the Flying Elephant",         "park_id": "DL", "land_id": "DL.fantasyland",  "kind": "ride", "duration_min": 2,  "peak_wait_min": 30, "ll_type": "none"},
+    {"id": "tea_cups",           "name": "Mad Tea Party",                     "park_id": "DL", "land_id": "DL.fantasyland",  "kind": "ride", "duration_min": 2,  "peak_wait_min": 15, "ll_type": "none"},
+    {"id": "runaway_railway",    "name": "Mickey & Minnie's Runaway Railway", "park_id": "DL", "land_id": "DL.toontown",     "kind": "ride", "duration_min": 8,  "peak_wait_min": 45, "ll_type": "multi", "ll_demand": 3},
+    {"id": "roger_rabbit",       "name": "Roger Rabbit's Car Toon Spin",      "park_id": "DL", "land_id": "DL.toontown",     "kind": "ride", "duration_min": 4,  "peak_wait_min": 35, "ll_type": "multi", "ll_demand": 2},
+    {"id": "indiana_jones",      "name": "Indiana Jones Adventure",           "park_id": "DL", "land_id": "DL.adventureland","kind": "ride", "duration_min": 10, "peak_wait_min": 50, "ll_type": "multi", "ll_demand": 4, "min_height_in": 46},
+    {"id": "jungle_cruise",      "name": "Jungle Cruise",                     "park_id": "DL", "land_id": "DL.adventureland","kind": "ride", "duration_min": 9,  "peak_wait_min": 45, "ll_type": "none", "notes": "Becomes Jingle Cruise in the holiday season."},
+    {"id": "pirates",            "name": "Pirates of the Caribbean",          "park_id": "DL", "land_id": "DL.new_orleans",  "kind": "ride", "duration_min": 15, "peak_wait_min": 30, "ll_type": "none"},
+    {"id": "haunted_mansion_holiday","name": "Haunted Mansion Holiday",       "park_id": "DL", "land_id": "DL.new_orleans",  "kind": "ride", "duration_min": 9,  "peak_wait_min": 55, "ll_type": "multi", "ll_demand": 4, "queue_times_name": "Haunted Mansion", "notes": "Seasonal Nightmare Before Christmas overlay."},
+    {"id": "tianas_bayou",       "name": "Tiana's Bayou Adventure",           "park_id": "DL", "land_id": "DL.bayou_country","kind": "ride", "duration_min": 11, "peak_wait_min": 60, "ll_type": "multi", "ll_demand": 5, "min_height_in": 40, "notes": "You may get wet."},
+    {"id": "big_thunder",        "name": "Big Thunder Mountain Railroad",     "park_id": "DL", "land_id": "DL.frontierland", "kind": "ride", "duration_min": 4,  "peak_wait_min": 45, "ll_type": "multi", "ll_demand": 4, "min_height_in": 40},
+    {"id": "fantasmic",          "name": "Fantasmic!",                        "park_id": "DL", "land_id": "DL.new_orleans",  "kind": "show", "duration_min": 25, "peak_wait_min": 40, "show_times": ["21:00"], "notes": "Times are placeholders; check the app. 'Wait' means arrive this early for a spot."},
+    {"id": "holiday_fireworks",  "name": "Holiday fireworks",                 "park_id": "DL", "land_id": "DL.main_street",  "kind": "show", "duration_min": 20, "peak_wait_min": 45, "show_times": ["20:25"], "notes": "Times are placeholders; check the app."},
+    {"id": "christmas_parade",   "name": "Holiday parade",                    "park_id": "DL", "land_id": "DL.main_street",  "kind": "show", "duration_min": 25, "peak_wait_min": 30, "show_times": ["15:30", "18:00"], "notes": "Times are placeholders; check the app."},
+
+    {"id": "radiator_springs",   "name": "Radiator Springs Racers",           "park_id": "DCA","land_id": "DCA.cars_land",   "kind": "ride", "duration_min": 5,  "peak_wait_min": 80, "ll_type": "individual", "ll_demand": 5, "min_height_in": 40},
+    {"id": "guardians",          "name": "Guardians of the Galaxy – Mission: BREAKOUT!", "park_id": "DCA","land_id": "DCA.avengers", "kind": "ride", "duration_min": 3, "peak_wait_min": 60, "ll_type": "multi", "ll_demand": 4, "min_height_in": 40},
+    {"id": "web_slingers",       "name": "WEB SLINGERS: A Spider-Man Adventure","park_id": "DCA","land_id": "DCA.avengers",   "kind": "ride", "duration_min": 5,  "peak_wait_min": 50, "ll_type": "multi", "ll_demand": 3},
+    {"id": "monsters_inc",       "name": "Monsters, Inc. Mike & Sulley to the Rescue!","park_id": "DCA","land_id": "DCA.hollywood_land","kind": "ride", "duration_min": 4, "peak_wait_min": 30, "ll_type": "multi", "ll_demand": 1},
+    {"id": "incredicoaster",     "name": "Incredicoaster",                    "park_id": "DCA","land_id": "DCA.pixar_pier",  "kind": "ride", "duration_min": 3,  "peak_wait_min": 45, "ll_type": "multi", "ll_demand": 3, "min_height_in": 48},
+    {"id": "toy_story_mania",    "name": "Toy Story Midway Mania!",           "park_id": "DCA","land_id": "DCA.pixar_pier",  "kind": "ride", "duration_min": 7,  "peak_wait_min": 45, "ll_type": "multi", "ll_demand": 3},
+    {"id": "inside_out",         "name": "Inside Out Emotional Whirlwind",    "park_id": "DCA","land_id": "DCA.pixar_pier",  "kind": "ride", "duration_min": 2,  "peak_wait_min": 25, "ll_type": "multi", "ll_demand": 1},
+    {"id": "pal_a_round",        "name": "Pixar Pal-A-Round",                 "park_id": "DCA","land_id": "DCA.pixar_pier",  "kind": "ride", "duration_min": 10, "peak_wait_min": 20, "ll_type": "none"},
+    {"id": "soarin",             "name": "Soarin' Around the World",          "park_id": "DCA","land_id": "DCA.grizzly_peak","kind": "ride", "duration_min": 10, "peak_wait_min": 45, "ll_type": "multi", "ll_demand": 3, "min_height_in": 40},
+    {"id": "grizzly_river",      "name": "Grizzly River Run",                 "park_id": "DCA","land_id": "DCA.grizzly_peak","kind": "ride", "duration_min": 5,  "peak_wait_min": 30, "ll_type": "multi", "ll_demand": 2, "min_height_in": 42, "notes": "You will get wet; cold in December."},
+    {"id": "luigis",             "name": "Luigi's Rollickin' Roadsters",      "park_id": "DCA","land_id": "DCA.cars_land",   "kind": "ride", "duration_min": 3,  "peak_wait_min": 25, "ll_type": "none"},
+    {"id": "maters",             "name": "Mater's Graveyard JamBOOree",       "park_id": "DCA","land_id": "DCA.cars_land",   "kind": "ride", "duration_min": 3,  "peak_wait_min": 20, "ll_type": "none", "queue_times_name": "Mater's Junkyard Jamboree"},
+    {"id": "silly_swings",       "name": "Silly Symphony Swings",             "park_id": "DCA","land_id": "DCA.paradise_gardens","kind": "ride", "duration_min": 3, "peak_wait_min": 20, "ll_type": "none", "min_height_in": 40},
+    {"id": "little_mermaid",     "name": "The Little Mermaid – Ariel's Undersea Adventure","park_id": "DCA","land_id": "DCA.paradise_gardens","kind": "ride", "duration_min": 7, "peak_wait_min": 15, "ll_type": "none"},
+    {"id": "world_of_color",     "name": "World of Color – Season of Light",  "park_id": "DCA","land_id": "DCA.paradise_gardens","kind": "show", "duration_min": 25, "peak_wait_min": 30, "show_times": ["20:00", "21:15"], "notes": "Times are placeholders; check the app."}
+  ],
+
+  "dining": [
+    {"id": "plaza_inn",        "name": "Plaza Inn",               "park_id": "DL",  "land_id": "DL.main_street",   "style": "quick", "typical_minutes": 45},
+    {"id": "bengal_bbq",       "name": "Bengal Barbecue",         "park_id": "DL",  "land_id": "DL.adventureland", "style": "quick", "typical_minutes": 25},
+    {"id": "cafe_orleans",     "name": "Café Orleans",            "park_id": "DL",  "land_id": "DL.new_orleans",   "style": "table", "typical_minutes": 70, "notes": "Needs a reservation."},
+    {"id": "hungry_bear",      "name": "Hungry Bear Barbecue Jamboree", "park_id": "DL", "land_id": "DL.bayou_country", "style": "quick", "typical_minutes": 35},
+    {"id": "rancho_zocalo",    "name": "Rancho del Zocalo",       "park_id": "DL",  "land_id": "DL.frontierland",  "style": "quick", "typical_minutes": 35},
+    {"id": "docking_bay_7",    "name": "Docking Bay 7 Food and Cargo","park_id": "DL","land_id": "DL.galaxys_edge", "style": "quick", "typical_minutes": 35},
+    {"id": "red_rose",         "name": "Red Rose Taverne",        "park_id": "DL",  "land_id": "DL.fantasyland",   "style": "quick", "typical_minutes": 35},
+    {"id": "galactic_grill",   "name": "Galactic Grill",          "park_id": "DL",  "land_id": "DL.tomorrowland",  "style": "quick", "typical_minutes": 30},
+    {"id": "award_wieners",    "name": "Award Wieners",           "park_id": "DCA", "land_id": "DCA.hollywood_land","style": "quick", "typical_minutes": 25},
+    {"id": "pym_kitchen",      "name": "Pym Test Kitchen",        "park_id": "DCA", "land_id": "DCA.avengers",     "style": "quick", "typical_minutes": 35},
+    {"id": "flos_v8",          "name": "Flo's V8 Café",           "park_id": "DCA", "land_id": "DCA.cars_land",    "style": "quick", "typical_minutes": 35},
+    {"id": "smokejumpers",     "name": "Smokejumpers Grill",      "park_id": "DCA", "land_id": "DCA.grizzly_peak", "style": "quick", "typical_minutes": 30},
+    {"id": "lamplight_lounge", "name": "Lamplight Lounge",        "park_id": "DCA", "land_id": "DCA.pixar_pier",   "style": "table", "typical_minutes": 75, "notes": "Needs a reservation."},
+    {"id": "paradise_grill",   "name": "Paradise Garden Grill",   "park_id": "DCA", "land_id": "DCA.paradise_gardens","style": "quick", "typical_minutes": 30}
+  ]
+}
