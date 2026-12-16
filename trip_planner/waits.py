@@ -26,6 +26,7 @@ from datetime import datetime
 from typing import Optional, Protocol
 
 from .models import Attraction, Resort
+from .timeutil import park_now
 
 QUEUE_TIMES_URL = "https://queue-times.com/parks/{park_id}/queue_times.json"
 
@@ -74,7 +75,7 @@ class LiveWaits:
     def __init__(self, resort: Resort, now: Optional[datetime] = None, timeout: float = 8.0):
         self.resort = resort
         self.fallback = EstimatedWaits(resort)
-        self.now = now or datetime.now()
+        self.now = now or park_now(resort.timezone)
         self.error: Optional[str] = None
         self.live: dict[str, int] = {}   # attraction id -> minutes, as of self.now
         try:

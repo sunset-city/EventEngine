@@ -136,3 +136,36 @@ def test_bad_attraction_id_is_rejected(resort, raw_trip):
 def test_markdown_renders(plan, resort):
     text = to_markdown(plan, resort)
     assert text.startswith("# ") and "Fantasmic" in text
+
+
+# ---- in-the-park re-planning ------------------------------------------
+
+def test_replan_starts_where_you_are_and_skips_done(resort, raw_trip):
+    from trip_planner.planner import replan_day
+    trip = trip_from_dict(raw_trip)
+    day = trip.days[0].day
+    now = datetime.combine(day, datetime.strptime("13:10", "%H:%M").time())
+    plan = replan_day(resort, trip, day, now, "DL.tomorrowland",
+                      done={"rise_of_resistance"}, meals_done={"Lunch"})
+    assert plan.items[0].start >= now
+    assert plan.items[0].kind != "travel"            # no trip from the hotel
+    ids = {i.attraction_id for i in plan.items}
+    assert "rise_of_resistance" not in ids           # already done
+    assert not any(i.title.startswith("Lunch") for i in plan.items)
+
+
+def test_replan_in_unplanned_park_still_works(resort, raw_trip):
+    from trip_planner.planner import replan_day
+    trip = trip_from_dict(raw_trip)
+    day = trip.days[0].day                           # a Disneyland-only day
+    now = datetime.combine(day, datetime.strptime("10:00", "%H:%M").time())
+    plan = replan_day(resort, trip, day, now, "DCA.cars_land")
+    assert plan.items and plan.items[0].park_id == "DCA"
+
+
+def test_park_now_is_park_local():
+    from datetime import timezone as tz
+    from zoneinfo import ZoneInfo
+    from trip_planner.timeutil import park_now
+    expected = datetime.now(tz.utc).astimezone(ZoneInfo("America/Los_Angeles")).replace(tzinfo=None)
+    assert abs((park_now("America/Los_Angeles") - expected).total_seconds()) < 5

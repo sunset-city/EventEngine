@@ -106,7 +106,7 @@ class DayScheduler:
         self.plan = DayPlan(day=day)
         self.now = at(day.day, day.arrive)
         self.leave = min(at(day.day, day.leave), at(day.day, day.park_close))
-        self.location = gate(day.parks[0])
+        self.location = day.start_location or gate(day.parks[0])
         self.hop_after = at(day.day, resort.rules["hop_allowed_after"])
         self.ll = LightningLaneTracker(resort, trip.has_multi_pass, day.crowd_factor)
         self.meals: list[MealPlan] = sorted(trip.meals, key=lambda m: m.earliest)
@@ -131,8 +131,9 @@ class DayScheduler:
     # ======================================================================
     def run(self) -> DayPlan:
         hotel = self.trip.hotel_to_gate_min
-        self._add("travel", f"Travel from hotel to the {self.resort.parks[self.day.parks[0]].name} gate",
-                  self.now - timedelta(minutes=hotel), self.now, location=self.location)
+        if self.day.start_location is None:  # a mid-day re-plan starts where you stand
+            self._add("travel", f"Travel from hotel to the {self.resort.parks[self.day.parks[0]].name} gate",
+                      self.now - timedelta(minutes=hotel), self.now, location=self.location)
 
         for _ in range(MAX_STEPS):
             self._maybe_book_ll()

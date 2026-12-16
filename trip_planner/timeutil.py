@@ -10,6 +10,7 @@ of that day, which is how park hours are usually written.
 from __future__ import annotations
 
 from datetime import date, datetime, time, timedelta
+from zoneinfo import ZoneInfo
 
 
 def at(day: date, hhmm: str) -> datetime:
@@ -32,3 +33,14 @@ def minutes_between(start: datetime, end: datetime) -> int:
 def fmt(moment: datetime) -> str:
     """Format a datetime as a friendly 12-hour clock time, e.g. '9:05 AM'."""
     return moment.strftime("%I:%M %p").lstrip("0")
+
+
+def park_now(timezone: str) -> datetime:
+    """The current time on the park's clock, as a plain (naive) datetime.
+
+    WHY: hosting services usually run on UTC, which is 8 hours ahead of
+    Disneyland in December. Without this, "now" at 5 PM in the park would look
+    like 1 AM tomorrow. Everything else in the planner uses naive park-local
+    times, so we drop the timezone label after converting.
+    """
+    return datetime.now(ZoneInfo(timezone)).replace(tzinfo=None)

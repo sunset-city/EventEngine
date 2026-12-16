@@ -18,7 +18,7 @@ from __future__ import annotations
 
 import json
 import sys
-from datetime import date
+from datetime import date, datetime, timedelta
 from pathlib import Path
 
 import pandas as pd
@@ -27,9 +27,10 @@ import streamlit as st
 # Streamlit runs this file as a script, so make the package importable.
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from trip_planner.loader import SAMPLE_TRIP_FILE, load_resort, trip_from_dict  # noqa: E402
-from trip_planner.planner import plan_trip  # noqa: E402
-from trip_planner.render import day_summary, to_markdown, to_rows  # noqa: E402
+from trip_planner.loader import default_trip_file, load_resort, trip_from_dict  # noqa: E402
+from trip_planner.planner import plan_trip, replan_day  # noqa: E402
+from trip_planner.timeutil import park_now  # noqa: E402
+from trip_planner.render import day_summary, to_markdown, to_phone_markdown, to_rows  # noqa: E402
 from trip_planner.waits import EstimatedWaits, LiveWaits  # noqa: E402
 
 st.set_page_config(page_title="Disneyland trip planner", page_icon="🏰", layout="centered")
@@ -41,7 +42,10 @@ def get_resort():
 
 
 resort = get_resort()
-sample = json.loads(SAMPLE_TRIP_FILE.read_text(encoding="utf-8"))
+# Starting values for the form: an uploaded trip file wins, then data/my_trip.json
+# (committed to the repo, so the phone opens with your real trip), then the sample.
+uploaded = st.sidebar.file_uploader("Load a saved trip file (JSON)", type="json")
+sample = json.load(uploaded) if uploaded else json.loads(default_trip_file().read_text(encoding="utf-8"))
 
 # Lookup tables between the friendly names shown in the form and data ids.
 name_of = {a.id: f"{a.name} ({a.park_id})" for a in resort.attractions.values()}
@@ -49,7 +53,7 @@ id_of = {v: k for k, v in name_of.items()}
 park_names = {p.id: p.name for p in resort.parks.values()}
 
 st.title("🏰 Disneyland trip planner")
-st.caption(f"Prototype v0.1 · park data: {resort.data_as_of}. Times are estimates; "
+st.caption(f"Prototype v0.2 · park data: {resort.data_as_of}. Times are estimates; "
            "always check the Disneyland app for real hours, show times and return windows.")
 
 # ---------------------------------------------------------------- input ----
@@ -133,7 +137,9 @@ if st.button("Plan my trip", type="primary", width="stretch"):
             c1.metric("Rides", s["rides"])
             c2.metric("In lines", f"{s['wait_min']} min")
             c3.metric("Walking", f"{s['walk_min']} min")
-            st.dataframe(pd.DataFrame(to_rows(day)), hide_index=True, width="stretch")
+            st.markdown(to_phone_markdown(day), unsafe_allow_html=True)
+            with st.expander("Full table"):
+                st.dataframe(pd.DataFrame(to_rows(day)), hide_index=True, width="stretch")
             for w in day.warnings:
                 st.warning(w)
             if day.unscheduled:
@@ -142,3 +148,51 @@ if st.button("Plan my trip", type="primary", width="stretch"):
     st.download_button("Download itinerary (Markdown)", to_markdown(plan, resort), "itinerary.md")
     # Saving the exact input makes any plan reproducible (and easy to roll back to).
     st.download_button("Download my trip input (JSON)", json.dumps(trip_dict, indent=2), "my_trip.json")
+
+
+# ------------------------------------------------------- in the park now ----
+# Re-plans the rest of ONE day from where you're standing. Same scheduler as
+# the full plan (planner.replan_day); this block only collects the inputs.
+st.divider()
+st.header("📍 I'm in the park now")
+st.caption("Re-plan the rest of today from where you are. Live wait times are used when they can be reached.")
+
+trip_dict_now = form_to_trip_dict()
+trip_days = [date.fromisoformat(d["day"]) for d in trip_dict_now["days"]]
+now = park_now(resort.timezone)
+if trip_days:
+    today_idx = trip_days.index(now.date()) if now.date() in trip_days else 0
+    live_day = st.selectbox("Day", trip_days, index=today_idx, format_func=lambda d: d.strftime("%a %b %d"))
+
+    # Every place you could be standing: the two gates, then every land.
+    places = {f"gate:{p.id}": f"{p.name} entrance" for p in resort.parks.values()}
+    places |= {l.id: f"{l.name} ({l.park_id})" for l in resort.lands.values()}
+    here = st.selectbox("Where are you?", list(places), format_func=places.get)
+
+    default_time = (now + timedelta(minutes=(-now.minute) % 5)).time().replace(second=0, microsecond=0)
+    clock = st.time_input("Time now (park time)", default_time, step=300)
+
+    # Done items are kept in the page address (?done=...), so reopening the
+    # page or the phone going to sleep doesn't lose them.
+    must_ids = [m["attraction_id"] for m in trip_dict_now["must_dos"]]
+    saved_done = [i for i in st.query_params.get_all("done") if i in must_ids]
+    done = st.multiselect("Already done", must_ids, default=saved_done, format_func=lambda i: resort.attractions[i].name)
+    st.query_params["done"] = done
+    meals_done = st.multiselect("Meals already eaten", [m["label"] for m in trip_dict_now["meals"]])
+    use_live = st.checkbox("Use live wait times", True)
+
+    if st.button("Re-plan from here", type="primary", width="stretch"):
+        try:
+            waits = LiveWaits(resort, now=now) if use_live else EstimatedWaits(resort)
+            if getattr(waits, "error", None):
+                st.info(waits.error)
+            elif use_live:
+                st.success(f"Live waits loaded for {len(waits.live)} attractions.")
+            day_plan = replan_day(resort, trip_from_dict(trip_dict_now), live_day,
+                                  datetime.combine(live_day, clock), here, done, meals_done, waits)
+        except ValueError as exc:
+            st.error(str(exc))
+            st.stop()
+        st.markdown(to_phone_markdown(day_plan), unsafe_allow_html=True)
+        for w in day_plan.warnings:
+            st.warning(w)

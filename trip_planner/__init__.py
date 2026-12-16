@@ -7,4 +7,4 @@ Start with DESIGN.md in this folder. The public entry points are:
     render.to_markdown / render.to_rows
 """
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"

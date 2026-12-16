@@ -213,6 +213,28 @@ which frees the pass to book "it's a small world". And so on.
 The web page also lets you **download your exact trip input as JSON**, so any
 plan can be reproduced later.
 
+## 10b. Live use in the park (`planner.replan_day`, `timeutil.park_now`)
+
+**Re-plan from here** runs the *same* scheduler for one day, but starts at
+your current location and time instead of at the hotel gate in the morning.
+* Must-dos you've ticked as done, and meals you've eaten, are left out.
+* Today's list is what the day assigner gave today, **plus** anything from
+  earlier days that still isn't done (you missed it, so try again today).
+  Items planned for later days stay there, so today isn't overloaded.
+* If you're in a park this day didn't plan for, that park is added first.
+
+**Park time:** hosting servers run on UTC (8 hours ahead of Disneyland in
+December). `park_now()` converts to the resort's `timezone`
+(`America/Los_Angeles`, set in the data file), so "now" is park time.
+Otherwise the evening would look like tomorrow and live waits would be ignored.
+
+**Phone layout:** tables get cut off on narrow screens, so the page shows one
+short line per step (`render.to_phone_markdown`), with the full table in an
+expander. The "already done" list is kept in the page address (`?done=...`),
+so a sleeping phone or a reload doesn't lose it.
+
+Hosting steps are in [DEPLOY.md](DEPLOY.md).
+
 ## 11. What the tests guarantee (`tests/test_planner.py`)
 
 Data references are valid; walking is symmetric and hopping costs more; waits
@@ -220,7 +242,8 @@ follow the curve and crowd factor; items never overlap; each day ends by the
 leave time; every must-do is scheduled exactly once or reported; pinned shows
 land on their day; LL rides happen with a window; no pass means no bookings;
 no hop before 11:00; the height filter works; bad ids are rejected; Markdown
-renders.
+renders; a re-plan starts where you are with no hotel trip and skips what's
+done; a re-plan works from a park the day didn't plan; "now" is park time.
 
 ## 12. Undoing a change
 

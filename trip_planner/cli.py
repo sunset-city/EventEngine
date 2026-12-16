@@ -14,7 +14,7 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from .loader import DEFAULT_RESORT_FILE, SAMPLE_TRIP_FILE, load_resort, load_trip
+from .loader import DEFAULT_RESORT_FILE, default_trip_file, load_resort, load_trip
 from .planner import plan_trip
 from .render import to_markdown
 from .waits import EstimatedWaits, LiveWaits
@@ -22,7 +22,8 @@ from .waits import EstimatedWaits, LiveWaits
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Plan a Disneyland Resort trip.")
-    parser.add_argument("--trip", default=str(SAMPLE_TRIP_FILE), help="trip JSON file")
+    parser.add_argument("--trip", default=str(default_trip_file()),
+                        help="trip JSON file (default: data/my_trip.json if it exists, else the sample)")
     parser.add_argument("--resort", default=str(DEFAULT_RESORT_FILE), help="park data JSON file")
     parser.add_argument("--live", action="store_true", help="use live wait times for today")
     parser.add_argument("--out", help="write the itinerary to this Markdown file")

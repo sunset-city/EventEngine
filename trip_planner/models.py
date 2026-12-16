@@ -93,6 +93,7 @@ class Resort:
     rules: dict                  # resort rules (hopping, LL, walking speed...)
     hourly_wait_curve: dict[int, float]  # hour -> fraction of peak wait
     data_as_of: str = ""
+    timezone: str = "America/Los_Angeles"   # park clock; servers often run on UTC
 
 
 # --------------------------------------------------------------------------
@@ -124,6 +125,9 @@ class TripDay:
     park_open: str = "08:00"
     park_close: str = "23:00"
     crowd_factor: float = 1.0    # 1.0 = normal holiday crowd; >1 busier
+    # Set only when re-planning mid-day: where you are now (a land id or
+    # "gate:DL"). The plan then starts here at `arrive` instead of at the hotel.
+    start_location: Optional[str] = None
 
 
 @dataclass

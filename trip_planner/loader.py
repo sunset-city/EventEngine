@@ -23,6 +23,13 @@ from .models import (
 DATA_DIR = Path(__file__).parent / "data"
 DEFAULT_RESORT_FILE = DATA_DIR / "disneyland_resort.json"
 SAMPLE_TRIP_FILE = DATA_DIR / "sample_trip.json"
+# Your real trip. If this file exists, the CLI and the web page use it instead
+# of the sample, so you never have to retype your trip on a phone.
+MY_TRIP_FILE = DATA_DIR / "my_trip.json"
+
+
+def default_trip_file() -> Path:
+    return MY_TRIP_FILE if MY_TRIP_FILE.exists() else SAMPLE_TRIP_FILE
 
 
 def _point(raw: dict[str, Any]) -> Point:
@@ -56,7 +63,7 @@ def load_resort(path: Path | str = DEFAULT_RESORT_FILE) -> Resort:
     curve = {int(hour): float(v) for hour, v in raw["hourly_wait_curve"].items()}
 
     resort = Resort(raw["name"], parks, lands, attractions, dining, raw["rules"], curve,
-                    raw.get("data_as_of", ""))
+                    raw.get("data_as_of", ""), raw.get("timezone", "America/Los_Angeles"))
     validate_resort(resort)
     return resort
 

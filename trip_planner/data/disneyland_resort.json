@@ -2,6 +2,7 @@
   "_readme": "Hand-built park data for the planner. Every number here is an ESTIMATE made for planning (Dec 2026 holiday season) and should be checked against the Disneyland app. Coordinates are metres on a flat grid with the Esplanade (between the two park gates) at 0,0: Disneyland is north (+y), California Adventure is south (-y). See DESIGN.md section 'Park data' for how each field is used.",
   "name": "Disneyland Resort",
   "data_as_of": "2026-12-16 (estimates, not official)",
+  "timezone": "America/Los_Angeles",
 
   "rules": {
     "walk_speed_m_per_min": 70,

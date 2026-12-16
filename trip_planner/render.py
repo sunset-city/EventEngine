@@ -32,6 +32,20 @@ def to_rows(day: DayPlan) -> list[dict]:
     return rows
 
 
+def to_phone_markdown(day: DayPlan) -> str:
+    """One short line per step, for narrow phone screens (tables get cut off)."""
+    lines = []
+    for it in day.items:
+        if it.kind == "walk":
+            continue  # walking is folded into the next line to keep the list short
+        extra = [f"{it.wait_min} min wait"] if it.wait_min else []
+        if it.kind in ("ll_book", "show") and it.note:
+            extra.append(it.note)
+        tail = f"  \n<small>{' · '.join(extra)}</small>" if extra else ""
+        lines.append(f"**{fmt(it.start)}** {ICONS.get(it.kind, '')} {it.title}{tail}")
+    return "\n\n".join(lines)
+
+
 def day_summary(day: DayPlan) -> dict:
     rides = [i for i in day.items if i.kind == "ride"]
     return {

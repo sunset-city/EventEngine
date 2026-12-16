@@ -5,6 +5,7 @@ plan for Disneyland and Disney California Adventure, using estimated (or live)
 wait times, walking times, Lightning Lane Multi Pass bookings, meals and shows.
 
 **Read [DESIGN.md](DESIGN.md) first.** It explains how every part works and why.
+**To use it on your phone, follow [DEPLOY.md](DEPLOY.md).**
 
 ## Quick start
 
@@ -29,7 +30,7 @@ python -m pytest trip_planner/tests -q
 
 | You want to change... | Edit this |
 |---|---|
-| Your must-dos, days, hours, meals | `data/sample_trip.json` (or the web form) |
+| Your must-dos, days, hours, meals | `data/my_trip.json` (copy of the sample; used automatically if present) or the web form |
 | Ride waits, heights, locations, show times | `data/disneyland_resort.json` |
 | Walking speed, hop rules, Lightning Lane rules | `rules` in `data/disneyland_resort.json` |
 | How rides are prioritised | constants at the top of `scheduler.py` |
@@ -39,6 +40,7 @@ python -m pytest trip_planner/tests -q
 ```
 trip_planner/
   DESIGN.md           how it works and why (start here)
+  DEPLOY.md           put it on your phone (Streamlit Community Cloud)
   CHANGELOG.md        every change, and how to undo it
   data/               park data + sample trip (JSON)
   models.py           the data shapes everything shares
