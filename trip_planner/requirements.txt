@@ -1,0 +1,5 @@
+# Only needed for the web page (app.py) and the tests.
+# The planner itself (cli.py and everything it imports) uses the Python standard library only.
+streamlit>=1.40
+pandas>=2.2
+pytest>=8.0
